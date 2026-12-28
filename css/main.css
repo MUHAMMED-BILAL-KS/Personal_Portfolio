@@ -194,6 +194,18 @@ button {
     border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
+.badge--dev {
+    background-color: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge--info {
+    background-color: rgba(99, 102, 241, 0.12);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
 /* ===================================
    Header & Navigation
    =================================== */
@@ -325,7 +337,34 @@ button {
 
 .hero__social {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-md);
+}
+
+.hero__venture {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--spacing-md);
+    padding: 0.35rem 0.85rem;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: #67e8f9;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    border-radius: 999px;
+}
+
+.hero__venture:hover {
+    background: rgba(6, 182, 212, 0.18);
+    transform: translateY(-1px);
+}
+
+.hero__venture-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22d3ee;
 }
 
 .social__link {
@@ -484,7 +523,14 @@ button {
     background: var(--color-bg-secondary);
 }
 
+.experience__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
 .experience__card {
+    width: 100%;
     max-width: 900px;
     margin: 0 auto;
     padding: var(--spacing-xl);
@@ -492,6 +538,48 @@ button {
     border-radius: var(--border-radius-lg);
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--color-border);
+}
+
+.experience__card--featured {
+    border-left: 3px solid #22d3ee;
+}
+
+.experience__header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.experience__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.experience__link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    transition: var(--transition-base);
+}
+
+.experience__link-pill:hover {
+    color: #ffffff;
+    border-color: var(--color-primary);
+    background: rgba(99, 102, 241, 0.16);
 }
 
 .experience__header {
@@ -569,6 +657,17 @@ button {
 
 .project__card--professional {
     border-left: 3px solid var(--color-primary);
+}
+
+.project__card--featured {
+    border-left: 3px solid #22d3ee;
+}
+
+.project__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
 }
 
 .project__image {
@@ -736,8 +835,40 @@ button {
 
 .contact__social {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-md);
     margin-top: var(--spacing-xl);
+}
+
+.contact__brand-links {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.contact__brand-title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact__brand-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    font-size: var(--font-size-sm);
+}
+
+.contact__brand-row a {
+    color: #67e8f9;
+    font-weight: 500;
+}
+
+.contact__brand-row a:hover {
+    text-decoration: underline;
 }
 
 .contact__form {
@@ -796,9 +927,29 @@ button {
     border-top: 1px solid var(--color-border);
 }
 
+.footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
 .footer__text {
     text-align: center;
     color: var(--color-text-muted);
+}
+
+.footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.footer__links a:hover {
+    color: var(--color-primary);
 }
 
 /* ===================================

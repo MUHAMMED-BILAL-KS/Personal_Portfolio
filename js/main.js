@@ -1,30 +1,57 @@
 // ===================================
-// Navigation Menu Toggle
+// Navigation Menu Drawer Toggle
 // ===================================
 const navMenu = document.getElementById('navMenu');
 const navToggle = document.getElementById('navToggle');
 const navClose = document.getElementById('navClose');
+const navBackdrop = document.getElementById('navBackdrop');
 
-// Show menu
+function openMenu() {
+    if (!navMenu) return;
+    navMenu.classList.add('show-menu');
+    navBackdrop?.classList.add('is-open');
+    document.body.classList.add('nav-open');
+    navToggle?.setAttribute('aria-expanded', 'true');
+    navBackdrop?.setAttribute('aria-hidden', 'false');
+}
+
+function closeMenu() {
+    if (!navMenu) return;
+    navMenu.classList.remove('show-menu');
+    navBackdrop?.classList.remove('is-open');
+    document.body.classList.remove('nav-open');
+    navToggle?.setAttribute('aria-expanded', 'false');
+    navBackdrop?.setAttribute('aria-hidden', 'true');
+}
+
 if (navToggle) {
     navToggle.addEventListener('click', () => {
-        navMenu.classList.add('show-menu');
+        if (navMenu?.classList.contains('show-menu')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     });
 }
 
-// Hide menu
-if (navClose) {
-    navClose.addEventListener('click', () => {
-        navMenu.classList.remove('show-menu');
-    });
-}
+navClose?.addEventListener('click', closeMenu);
+navBackdrop?.addEventListener('click', closeMenu);
 
-// Close menu when clicking on nav links
-const navLinks = document.querySelectorAll('.nav__link');
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('show-menu');
-    });
+document.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navMenu?.classList.contains('show-menu')) {
+        closeMenu();
+        navToggle?.focus();
+    }
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && navMenu?.classList.contains('show-menu')) {
+        closeMenu();
+    }
 });
 
 // ===================================
@@ -37,18 +64,21 @@ function scrollActive() {
 
     sections.forEach(current => {
         const sectionHeight = current.offsetHeight;
-        const sectionTop = current.offsetTop - 100;
+        const sectionTop = current.offsetTop - 120;
         const sectionId = current.getAttribute('id');
+        const link = document.querySelector(`.nav__link[href="#${sectionId}"]`);
 
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-            document.querySelector('.nav__link[href*=' + sectionId + ']')?.classList.add('active-link');
+        if (!link) return;
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            link.classList.add('active-link');
         } else {
-            document.querySelector('.nav__link[href*=' + sectionId + ']')?.classList.remove('active-link');
+            link.classList.remove('active-link');
         }
     });
 }
 
-window.addEventListener('scroll', scrollActive);
+window.addEventListener('scroll', scrollActive, { passive: true });
+scrollActive();
 
 // ===================================
 // About Tabs
@@ -59,14 +89,14 @@ const tabContents = document.querySelectorAll('.tab__content');
 tabButtons.forEach(button => {
     button.addEventListener('click', () => {
         const targetTab = button.getAttribute('data-tab');
-        
-        // Remove active class from all buttons and contents
+        const targetEl = targetTab ? document.getElementById(targetTab) : null;
+        if (!targetEl) return;
+
         tabButtons.forEach(btn => btn.classList.remove('tab__button--active'));
         tabContents.forEach(content => content.classList.remove('tab__content--active'));
-        
-        // Add active class to clicked button and corresponding content
+
         button.classList.add('tab__button--active');
-        document.getElementById(targetTab).classList.add('tab__content--active');
+        targetEl.classList.add('tab__content--active');
     });
 });
 
@@ -76,29 +106,24 @@ tabButtons.forEach(button => {
 const form = document.getElementById('contactForm');
 const msg = document.getElementById('msg');
 
-if (form) {
+if (form && msg) {
     form.addEventListener('submit', e => {
         e.preventDefault();
-        
-        // Get form values
-        const name = form.querySelector('input[name="name"]').value;
-        const email = form.querySelector('input[name="email"]').value;
-        const message = form.querySelector('textarea[name="message"]').value;
-        
-        // Create email body
+
+        const name = form.querySelector('input[name="name"]').value.trim();
+        const email = form.querySelector('input[name="email"]').value.trim();
+        const message = form.querySelector('textarea[name="message"]').value.trim();
+
         const subject = `Portfolio Contact from ${name}`;
         const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`;
-        
-        // Open email client
+
         window.location.href = `mailto:Muhammedbilal367@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-        
-        // Show success message
-        msg.innerHTML = "Opening your email client...";
-        msg.style.color = '#10b981';
+
+        msg.textContent = 'Opening your email client...';
         msg.style.display = 'block';
-        
-        setTimeout(function () {
-            msg.innerHTML = "";
+
+        setTimeout(() => {
+            msg.textContent = '';
             msg.style.display = 'none';
             form.reset();
         }, 3000);
@@ -108,70 +133,38 @@ if (form) {
 // ===================================
 // Scroll Reveal Animation
 // ===================================
-function reveal() {
-    const reveals = document.querySelectorAll('.project__card, .experience__card, .contact__container');
-    
-    reveals.forEach(element => {
-        const windowHeight = window.innerHeight;
-        const elementTop = element.getBoundingClientRect().top;
-        const elementVisible = 150;
-        
-        if (elementTop < windowHeight - elementVisible) {
-            element.classList.add('fade-in-up');
-        }
-    });
+const revealTargets = document.querySelectorAll('.project__card, .experience__card, .contact__container');
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08 }
+    );
+    revealTargets.forEach(el => observer.observe(el));
+} else {
+    revealTargets.forEach(el => el.classList.add('fade-in-up'));
 }
 
-window.addEventListener('scroll', reveal);
-reveal(); // Call once on load
+// ===================================
+// Header Shadow on Scroll
+// ===================================
+const header = document.getElementById('header');
 
-// ===================================
-// Header Background on Scroll
-// ===================================
 function scrollHeader() {
-    const header = document.getElementById('header');
-    if (this.scrollY >= 50) {
+    if (!header) return;
+    if (window.scrollY >= 40) {
         header.classList.add('scroll-header');
     } else {
         header.classList.remove('scroll-header');
     }
 }
 
-window.addEventListener('scroll', scrollHeader);
-
-// ===================================
-// Smooth Scroll for Safari
-// ===================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// ===================================
-// Add CSS for scroll header
-// ===================================
-const style = document.createElement('style');
-style.textContent = `
-    .scroll-header {
-        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
-    }
-    
-    .active-link {
-        color: var(--color-primary) !important;
-    }
-    
-    .active-link::after {
-        width: 100% !important;
-    }
-`;
-document.head.appendChild(style);
-
-console.log('Portfolio loaded successfully! 🚀');
+window.addEventListener('scroll', scrollHeader, { passive: true });
+scrollHeader();

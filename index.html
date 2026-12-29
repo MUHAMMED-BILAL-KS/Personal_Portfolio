@@ -86,23 +86,35 @@
             <nav class="nav">
                 <a href="#home" class="nav__logo">MB<span class="logo__dot">.</span></a>
 
-                <ul class="nav__menu" id="navMenu">
+                <ul class="nav__menu" id="navMenu" aria-label="Primary navigation">
+                    <li class="nav__close-item">
+                        <button type="button" class="nav__close" id="navClose" aria-label="Close navigation menu">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </li>
                     <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
                     <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
                     <li class="nav__item"><a href="#experience" class="nav__link">Experience</a></li>
-                    <li class="nav__item"><a href="#professional-projects" class="nav__link">Professional Work</a></li>
-                    <li class="nav__item"><a href="#freelance-projects" class="nav__link">Freelance Work</a></li>
-                    <li class="nav__item"><a href="#personal-projects" class="nav__link">Personal Projects</a></li>
+                    <li class="nav__item"><a href="#professional-projects" class="nav__link">Professional</a></li>
+                    <li class="nav__item"><a href="#freelance-projects" class="nav__link">Ventures</a></li>
+                    <li class="nav__item"><a href="#personal-projects" class="nav__link">Projects</a></li>
                     <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
-                    <i class="fas fa-times nav__close" id="navClose"></i>
                 </ul>
 
-                <div class="nav__toggle" id="navToggle">
-                    <i class="fas fa-bars"></i>
-                </div>
+                <button type="button" class="nav__toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
             </nav>
         </div>
     </header>
+    <div class="nav__backdrop" id="navBackdrop" aria-hidden="true"></div>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -110,8 +122,12 @@
             <div class="hero__content">
                 <a href="https://apexiadev.com" target="_blank" rel="noopener noreferrer" class="hero__venture">
                     <span class="hero__venture-dot"></span>
-                    <span>Founder @ Apexia Technologies · apexiadev.com</span>
-                    <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
+                    <span class="hero__venture-text">Founder @ Apexia · apexiadev.com</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
                 </a>
                 <p class="hero__greeting">Hi, I'm</p>
                 <h1 class="hero__title">Mohammed Bilal K S</h1>
